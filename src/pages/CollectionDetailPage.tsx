@@ -212,12 +212,12 @@ export function CollectionDetailPage() {
       {/* Collection Switcher & Grid */}
       <section id="collection-grid" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16">
         <div className="flex flex-col justify-between gap-4 border-b border-[#303431]/12 pb-6 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="collection-horizontal-scroll flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 sm:gap-2 pb-1 sm:pb-0">
             {COLLECTIONS.map((c) => (
               <Link
                 key={c.slug}
                 to={`/collections/${c.slug}`}
-                className={`whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors ${
+                className={`whitespace-nowrap shrink-0 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium transition-colors ${
                   c.slug === collection.slug
                     ? 'border border-[#123F3A] bg-[#123F3A] text-[#E8E5D9]'
                     : 'border border-[#303431]/12 bg-[#E8E5D9]/35 text-[#303431]/80 hover:border-[#123F3A]/40 hover:text-[#123F3A]'

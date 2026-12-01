@@ -357,7 +357,7 @@ export function BridalEditPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setCeremonyFilter(tab.id)}
-                  className={`px-3 py-2 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap text-center ${
+                  className={`px-2 sm:px-3 py-2 text-[10.5px] sm:text-xs font-medium transition-colors whitespace-nowrap text-center ${
                     ceremonyFilter === tab.id
                       ? 'bg-[#123F3A] text-[#E8E5D9]'
                       : 'text-[#303431]/75 hover:text-[#123F3A]'

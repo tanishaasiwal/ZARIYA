@@ -250,25 +250,25 @@ export function ShopPage() {
             </p>
           </div>
 
-          <div className="flex w-full md:w-auto items-center justify-between md:justify-end gap-3">
+          <div className="flex w-full md:w-auto items-center justify-between md:justify-end gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((o) => !o)}
-              className="flex items-center gap-2 border border-[#303431]/20 bg-[#E8E5D9]/60 px-3.5 sm:px-4 py-2.5 text-xs font-medium text-[#303431] lg:hidden whitespace-nowrap"
+              className="flex items-center gap-1.5 sm:gap-2 border border-[#303431]/20 bg-[#E8E5D9]/60 px-3 sm:px-4 py-2.5 text-xs font-medium text-[#303431] lg:hidden whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
             </button>
 
-            <div className="flex items-center gap-2">
-              <label htmlFor="sort-select" className="text-xs text-[#303431]/65 whitespace-nowrap">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <label htmlFor="sort-select" className="text-[11px] sm:text-xs text-[#303431]/65 whitespace-nowrap shrink-0">
                 Sort by
               </label>
               <select
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="border border-[#303431]/20 bg-white/75 px-3 py-2 text-xs font-medium text-[#303431] focus:border-[#123F3A] focus:outline-none"
+                className="min-w-0 max-w-[155px] sm:max-w-none border border-[#303431]/20 bg-white/75 px-2.5 sm:px-3 py-2 text-xs font-medium text-[#303431] focus:border-[#123F3A] focus:outline-none"
               >
                 <option value="popularity">Popularity</option>
                 <option value="newest">Newest Arrivals</option>

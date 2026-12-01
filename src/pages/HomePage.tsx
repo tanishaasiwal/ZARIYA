@@ -101,7 +101,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineBottom: 'on Sheer Silk.',
     italicSubtitle: 'Muted Sage Organza & Hand-Pulled Kasab Vines',
     description:
-      'Feather-light handwoven kora silk organza stitched leaf by leaf on wooden adda frames with matte brass kasab.',
+      'Feather-light kora silk organza stitched leaf by leaf on wooden adda frames with matte brass kasab.',
     weaveSpec: 'Aari & Kasab Zardozi',
     loomHours: '165 Loom Hours',
     featuredLabel: 'Gulbagh Sage Organza',
@@ -126,7 +126,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineBottom: 'in Morning Light.',
     italicSubtitle: 'Pearl-Ivory Katan & Soft Antique Gold Ashrafi',
     description:
-      'Sunlit pearl-ivory Katan silk and breathable handloom Chanderi tailored for intimate daytime ceremonies.',
+      'Sunlit pearl-ivory Katan silk and breathable handloom Chanderi tailored for intimate daytime vows.',
     weaveSpec: 'Rangkat Floral Loom',
     loomHours: '210 Loom Hours',
     featuredLabel: 'Kashi Ivory Bridal',
@@ -532,11 +532,11 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Mobile (< 640px): Crisp Twin Portrait Wings + Emerald Editorial Sanctuary */}
+        {/* Mobile (< 640px): Uniform Twin Portrait Wings + Fixed-Height Editorial Sanctuary */}
         <div className="sm:hidden">
-          {/* Top Full-Aspect Twin Runway Portraits (Zero Cropping) */}
+          {/* Top Uniform-Height Twin Runway Portraits */}
           <div className="grid grid-cols-2 gap-px bg-[#C3A66B]/35">
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#061816]">
+            <div className="relative h-[214px] min-[400px]:h-[234px] w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -561,14 +561,14 @@ export function HomePage() {
               })}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
               />
-              <span className="absolute bottom-2.5 left-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
+              <span className="absolute bottom-2 left-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
                 Front · {currentSlide.chapter}
               </span>
             </div>
 
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#061816]">
+            <div className="relative h-[214px] min-[400px]:h-[234px] w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -593,82 +593,86 @@ export function HomePage() {
               })}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
               />
-              <span className="absolute bottom-2.5 right-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
+              <span className="absolute bottom-2 right-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
                 Pallu Study
               </span>
             </div>
           </div>
 
-          {/* Mobile Deep Peacock Editorial Block */}
-          <div className="relative border-t border-[#C3A66B]/45 bg-[#09221F] px-5 pt-5 pb-5 text-center">
+          {/* Mobile Deep Peacock Editorial Block — Uniform Locked Height */}
+          <div className="relative border-t border-[#C3A66B]/45 bg-[#09221F] px-4 pt-4 pb-3.5 text-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(195,166,107,0.12),transparent_70%)]"
             />
 
             <div className="relative z-10">
-              <AnimatePresence mode="wait">
+              <div className="min-h-[198px] flex flex-col justify-between">
                 <motion.div
                   key={`mob-copy-${currentSlide.id}`}
-                  initial={prefersReduced ? false : {opacity: 0, y: 6}}
+                  initial={prefersReduced ? false : {opacity: 0, y: 4}}
                   animate={{opacity: 1, y: 0}}
-                  exit={prefersReduced ? {opacity: 1} : {opacity: 0, y: -4}}
-                  transition={{duration: 0.28}}
+                  transition={{duration: 0.32, ease: [0.16, 1, 0.3, 1]}}
+                  className="flex flex-col items-center"
                 >
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C3A66B]">
+                  <p className="max-w-full truncate text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#C3A66B]">
                     {currentSlide.kicker}
                   </p>
 
-                  <div className="mt-2 flex items-center justify-center gap-2" aria-hidden="true">
+                  <div className="mt-1.5 flex items-center justify-center gap-2" aria-hidden="true">
                     <span className="h-px w-6 bg-[#C3A66B]/55" />
                     <span className="h-1.5 w-1.5 rotate-45 bg-[#D6B97C]" />
                     <span className="h-px w-6 bg-[#C3A66B]/55" />
                   </div>
 
-                  <h1 className="mx-auto mt-2.5 max-w-sm font-display text-[30px] font-normal leading-[1.06] text-[#F5F3EC] [text-wrap:balance]">
-                    {currentSlide.headlineTop}{' '}
-                    <span className="italic text-[#D6B97C]">{currentSlide.headlineAccent}</span>{' '}
-                    {currentSlide.headlineBottom}
+                  <h1 className="mx-auto mt-2 min-h-[58px] max-w-[320px] flex items-center justify-center font-display text-[26px] min-[390px]:text-[28px] font-normal leading-[1.06] text-[#F5F3EC] [text-wrap:balance]">
+                    <span>
+                      {currentSlide.headlineTop}{' '}
+                      <span className="italic text-[#D6B97C]">{currentSlide.headlineAccent}</span>{' '}
+                      {currentSlide.headlineBottom}
+                    </span>
                   </h1>
 
-                  <p className="mx-auto mt-2.5 max-w-sm text-[12.5px] leading-relaxed text-[#E8E5D9]/82">
+                  <p className="mx-auto mt-1.5 min-h-[38px] max-w-[330px] line-clamp-2 text-[12px] leading-[1.55] text-[#E8E5D9]/82">
                     {currentSlide.description}
                   </p>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                    <Link
-                      to={currentSlide.primaryTo}
-                      className="inline-flex items-center justify-center gap-2 bg-[#D6B97C] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#09221F] hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
-                    >
-                      {currentSlide.primaryLabel}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <Link
-                      to={currentSlide.secondaryTo}
-                      className="inline-flex items-center justify-center gap-2 border border-[#C3A66B]/50 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F3EC] hover:border-[#D6B97C] hover:text-[#FFE3A3] transition-colors whitespace-nowrap"
-                    >
-                      {currentSlide.secondaryLabel}
-                    </Link>
-                  </div>
                 </motion.div>
-              </AnimatePresence>
+
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  <Link
+                    to={currentSlide.primaryTo}
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#D6B97C] px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#09221F] hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
+                  >
+                    {currentSlide.primaryLabel}
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                  <Link
+                    to={currentSlide.secondaryTo}
+                    className="inline-flex items-center justify-center gap-1.5 border border-[#C3A66B]/50 px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#F5F3EC] hover:border-[#D6B97C] hover:text-[#FFE3A3] transition-colors whitespace-nowrap"
+                  >
+                    {currentSlide.secondaryLabel}
+                  </Link>
+                </div>
+              </div>
 
               {/* Active Saree Link & 4-Chapter Index */}
-              <div className="mt-5 border-t border-[#C3A66B]/22 pt-3">
+              <div className="mt-3.5 border-t border-[#C3A66B]/22 pt-2.5">
                 <Link
                   to={currentSlide.featuredTo}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#E8E5D9]/90"
+                  className="inline-flex max-w-full items-center gap-1.5 text-xs text-[#E8E5D9]/90"
                 >
-                  <span className="font-display text-sm italic text-[#F5F3EC]">
+                  <span className="font-display text-sm italic text-[#F5F3EC] truncate">
                     {currentSlide.featuredLabel}
                   </span>
-                  <span className="text-[#C3A66B] tabular-nums">· {currentSlide.featuredPrice}</span>
-                  <ArrowRight className="h-3 w-3 text-[#C3A66B]" />
+                  <span className="text-[#C3A66B] tabular-nums shrink-0">
+                    · {currentSlide.featuredPrice}
+                  </span>
+                  <ArrowRight className="h-3 w-3 text-[#C3A66B] shrink-0" />
                 </Link>
 
-                <nav aria-label="Runway chapters" className="mt-3 grid grid-cols-4 border-t border-[#C3A66B]/18 pt-2">
+                <nav aria-label="Runway chapters" className="mt-2.5 grid grid-cols-4 border-t border-[#C3A66B]/18 pt-2">
                   {HERO_SLIDES.map((slide, idx) => {
                     const isActive = idx === activeSlide;
                     return (
@@ -1010,7 +1014,7 @@ export function HomePage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.06em] transition-colors whitespace-nowrap text-center ${
+                  className={`px-1.5 sm:px-4 py-2 text-[10.5px] sm:text-xs font-medium tracking-[0.02em] sm:tracking-[0.06em] transition-colors whitespace-nowrap text-center ${
                     activeTab === tab.id
                       ? 'bg-[#123F3A] text-[#E8E5D9]'
                       : 'text-[#303431]/75 hover:text-[#123F3A]'

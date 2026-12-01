@@ -79,7 +79,7 @@ export function ProductCard({product, priority = false}: ProductCardProps) {
           </div>
           <Link
             to={`/product/${product.slug}`}
-            className="mt-1 sm:mt-1.5 block font-display text-base sm:text-xl font-medium leading-snug text-[#303431] hover:text-[#123F3A] transition-colors line-clamp-2 sm:line-clamp-none"
+            className="mt-1 sm:mt-1.5 block min-h-[2.6em] sm:min-h-0 font-display text-base sm:text-xl font-medium leading-snug text-[#303431] hover:text-[#123F3A] transition-colors line-clamp-2 sm:line-clamp-none"
           >
             {product.name}
           </Link>

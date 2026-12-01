@@ -94,18 +94,18 @@ export function CollectionsPage() {
                   to={`/collections/${col.slug}`}
                   className="group grid h-full grid-cols-12 overflow-hidden border border-[#303431]/12 bg-[#E8E5D9]/35 hover:border-[#123F3A]/45 transition-colors"
                 >
-                  <div className="col-span-5 aspect-[3/4] overflow-hidden bg-[#E8E5D9]">
+                  <div className="relative col-span-5 min-h-[192px] sm:min-h-[245px] h-full overflow-hidden bg-[#E8E5D9]">
                     <SafeImage
                       src={col.image}
                       alt={col.name}
                       fallbackTitle={col.name}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="col-span-7 flex flex-col justify-between p-4 sm:p-7">
                     <div>
                       <p className="text-[11px] sm:text-xs text-[#9E8249] truncate">{col.origin}</p>
-                      <h2 className="mt-1 font-display text-2xl sm:text-3xl font-medium leading-tight text-[#123F3A]">
+                      <h2 className="mt-1 font-display text-[22px] sm:text-3xl font-medium leading-tight text-[#123F3A] line-clamp-1 sm:line-clamp-none">
                         {col.name}
                       </h2>
                       <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-[#303431]/80 line-clamp-3 sm:line-clamp-none">
