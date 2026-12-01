@@ -33,16 +33,12 @@ export function SearchOverlay() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.collectionName.toLowerCase().includes(q) ||
-        p.fabric.toLowerCase().includes(q) ||
-        p.color.toLowerCase().includes(q) ||
-        p.occasion.toLowerCase().includes(q) ||
-        p.weave.toLowerCase().includes(q) ||
-        p.artisanOrigin.toLowerCase().includes(q)
-    ).slice(0, 6);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return PRODUCTS.filter((p) => {
+      const haystack =
+        `${p.name} ${p.subtitle} ${p.collectionName} ${p.fabric} ${p.color} ${p.occasion} ${p.weave} ${p.artisanOrigin}`.toLowerCase();
+      return tokens.every((token) => haystack.includes(token));
+    }).slice(0, 6);
   }, [query]);
 
   const handleSubmit = (e: React.FormEvent) => {

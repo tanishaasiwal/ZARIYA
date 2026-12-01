@@ -13,11 +13,23 @@ type ShowcaseTab = 'new' | 'bestsellers' | 'featured';
 
 interface HeroSlide {
   id: string;
+  chapter: string;
+  shortLabel: string;
   image: string;
   alt: string;
+  rightImage: string;
+  rightAlt: string;
   kicker: string;
-  headline: string;
+  headlineTop: string;
+  headlineAccent: string;
+  headlineBottom: string;
+  italicSubtitle: string;
   description: string;
+  weaveSpec: string;
+  loomHours: string;
+  featuredLabel: string;
+  featuredPrice: string;
+  featuredTo: string;
   primaryLabel: string;
   primaryTo: string;
   secondaryLabel: string;
@@ -27,54 +39,102 @@ interface HeroSlide {
 const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'banarasi-heritage',
-    image: ASSETS.heroPeacockMoody4k,
-    alt: 'Model wearing the ZARIYA Mayur Peacock Katan Banarasi Silk Saree in a lantern-lit dark sandstone heritage colonnade',
-    kicker: 'Autumn Heritage Couture · Varanasi',
-    headline: 'The Art of Tradition, Reimagined.',
+    chapter: '01',
+    shortLabel: 'Banarasi',
+    image: ASSETS.lookbookPalaceVerandah,
+    alt: 'Model standing in Jaipur sandstone palace arches draped in ZARIYA Mayur Peacock Katan Banarasi Silk Saree',
+    rightImage: ASSETS.altPeacockPose2,
+    rightAlt: 'Back pallu drape of the Mayur Peacock Katan Banarasi Silk Saree showing antique brass zari brocade',
+    kicker: 'Varanasi · Madanpura Pit Looms',
+    headlineTop: 'The Art of',
+    headlineAccent: 'Tradition,',
+    headlineBottom: 'Reimagined.',
+    italicSubtitle: 'Mayur Peacock Katan & Burnished Brass Zari',
     description:
-      'Heirloom Banarasi, Kanjivaram, Chanderi, and sheer organza sarees woven on living handlooms—tailored with quiet architectural grace.',
-    primaryLabel: 'Explore Sarees',
-    primaryTo: '/shop',
-    secondaryLabel: 'The Bridal Edit',
-    secondaryTo: '/bridal',
+      'Pure mulberry silk & burnished antique zari, handwoven on living Varanasi pit looms with heirloom poise.',
+    weaveSpec: 'Kadwa Tilli Brocade',
+    loomHours: '280 Loom Hours',
+    featuredLabel: 'Mayur Peacock Katan',
+    featuredPrice: '₹8,900',
+    featuredTo: '/product/mayur-peacock-katan-banarasi',
+    primaryLabel: 'Explore Banarasi',
+    primaryTo: '/collections/banarasi-silk',
+    secondaryLabel: 'All Sarees',
+    secondaryTo: '/shop',
   },
   {
     id: 'bridal-kanjivaram',
-    image: ASSETS.heroBridal4k,
-    alt: 'Indian bride wearing deep sindoori crimson and antique gold Kanjivaram bridal saree in a carved haveli courtyard',
-    kicker: 'Bridal Heritage Couture · Kanchipuram',
-    headline: 'Woven Crimson for Sacred Vows.',
+    chapter: '02',
+    shortLabel: 'Bridal',
+    image: ASSETS.bridalCrimson,
+    alt: 'Indian bride standing inside a carved wooden haveli wearing Sindoori Crimson & Gold Kanjivaram Silk Saree',
+    rightImage: ASSETS.altCrimsonPose2,
+    rightAlt: 'Seated portrait displaying the temple-gold zari pallu of ZARIYA Sindoori Korvai Kanjivaram Silk Saree',
+    kicker: 'Kanchipuram · Three-Shuttle Korvai',
+    headlineTop: 'Woven',
+    headlineAccent: 'Crimson',
+    headlineBottom: 'for Sacred Vows.',
+    italicSubtitle: 'Sindoori Three-Ply Silk & Temple Gold Border',
     description:
-      'Heirloom three-shuttle korvai Kanjivaram silk in deep sindoori crimson and temple zari—handwoven to endure across generations.',
-    primaryLabel: 'Shop Bridal',
+      'Hand-interlocked three-shuttle korvai Kanjivaram silk in deep sindoori crimson and temple gold zari.',
+    weaveSpec: 'Three-Shuttle Korvai',
+    loomHours: '320 Loom Hours',
+    featuredLabel: 'Sindoori Temple Korvai',
+    featuredPrice: '₹9,500',
+    featuredTo: '/product/sindoori-korvai-kanjivaram',
+    primaryLabel: 'The Bridal Edit',
     primaryTo: '/bridal',
-    secondaryLabel: 'Sindoori Saree',
-    secondaryTo: '/product/sindoori-korvai-kanjivaram',
+    secondaryLabel: 'Kanjivaram Silk',
+    secondaryTo: '/collections/kanjivaram-silk',
   },
   {
     id: 'sage-organza',
-    image: ASSETS.heroSage4k,
-    alt: 'Woman draped in muted sage handwoven silk organza saree with botanical antique gold zardozi border',
-    kicker: 'Atelier Evening Couture · Silk Organza',
-    headline: 'Botanical Zardozi on Sheer Silk.',
+    chapter: '03',
+    shortLabel: 'Organza',
+    image: ASSETS.lookbookTwilightOrganza,
+    alt: 'Woman draped in muted sage handwoven silk organza saree inside a twilight teakwood heritage salon',
+    rightImage: ASSETS.altSagePose2,
+    rightAlt: 'Flowing botanical kasab zardozi pallu detail on ZARIYA Gulbagh Sage Organza Saree',
+    kicker: 'Jaipur Karkhana · Sheer Kora Organza',
+    headlineTop: 'Botanical',
+    headlineAccent: 'Zardozi',
+    headlineBottom: 'on Sheer Silk.',
+    italicSubtitle: 'Muted Sage Organza & Hand-Pulled Kasab Vines',
     description:
-      'Heirloom handloom kora silk organza stitched with antique gold botanical zardozi—crafted for luminous evening grace.',
+      'Feather-light handwoven kora silk organza stitched leaf by leaf on wooden adda frames with matte brass kasab.',
+    weaveSpec: 'Aari & Kasab Zardozi',
+    loomHours: '165 Loom Hours',
+    featuredLabel: 'Gulbagh Sage Organza',
+    featuredPrice: '₹7,400',
+    featuredTo: '/product/gulbagh-sage-zardozi-organza',
     primaryLabel: 'Shop Organza',
     primaryTo: '/collections/organza-sarees',
-    secondaryLabel: 'Gulbagh Saree',
-    secondaryTo: '/product/gulbagh-sage-zardozi-organza',
+    secondaryLabel: 'Heritage Craft',
+    secondaryTo: '/heritage',
   },
   {
     id: 'courtyard-ivory',
-    image: ASSETS.heroCourtyard4k,
-    alt: 'Woman walking through a sunlit stone colonnade in a flowing pearl-ivory and antique gold handloom silk saree',
-    kicker: 'Autumn Lookbook Couture · Courtyard',
-    headline: 'Luminous Ivory in Morning Light.',
+    chapter: '04',
+    shortLabel: 'Ivory Silk',
+    image: ASSETS.detailIvoryDrape,
+    alt: 'Woman walking through a sunlit sandstone colonnade in a flowing pearl-ivory and antique gold handloom silk saree',
+    rightImage: ASSETS.altIvoryPose2,
+    rightAlt: 'Back drape of the Kashi Ivory Gold Katan Silk Saree showcasing heirloom floral kadwa zari',
+    kicker: 'Autumn Lookbook · Ceremonial Minimalism',
+    headlineTop: 'Luminous',
+    headlineAccent: 'Ivory',
+    headlineBottom: 'in Morning Light.',
+    italicSubtitle: 'Pearl-Ivory Katan & Soft Antique Gold Ashrafi',
     description:
-      'Heirloom ivory Katan and feather-light Chanderi silk woven with antique gold ashrafi motifs—tailored for sunlit celebrations.',
+      'Sunlit pearl-ivory Katan silk and breathable handloom Chanderi tailored for intimate daytime ceremonies.',
+    weaveSpec: 'Rangkat Floral Loom',
+    loomHours: '210 Loom Hours',
+    featuredLabel: 'Kashi Ivory Bridal',
+    featuredPrice: '₹9,400',
+    featuredTo: '/product/kashi-ivory-gold-katan-bridal',
     primaryLabel: 'Shop Chanderi',
     primaryTo: '/collections/chanderi-sarees',
-    secondaryLabel: 'Open Lookbook',
+    secondaryLabel: 'Open Journal',
     secondaryTo: '/journal',
   },
 ];
@@ -234,12 +294,11 @@ export function HomePage() {
   };
 
   useEffect(() => {
-    if (prefersReduced) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3200);
+    }, 4000);
     return () => window.clearInterval(timer);
-  }, [prefersReduced]);
+  }, [activeSlide]);
 
   const currentSlide = HERO_SLIDES[activeSlide];
   const currentGuild = CRAFTSPERSON_GUILDS[activeGuildIdx];
@@ -269,77 +328,375 @@ export function HomePage() {
 
   return (
     <PageShell>
-      {/* 1. Crisp HD Full-Background 4-Slide Saree Hero Carousel */}
+      {/* 1. Edge-to-Edge Responsive Royal Atelier Triptych Hero */}
       <section
-        aria-roledescription="carousel"
-        aria-label="Featured ZARIYA collections"
-        className="relative min-h-[520px] sm:h-[540px] lg:h-[calc(100svh-64px)] lg:max-h-[680px] w-full overflow-hidden bg-[#123F3A] flex items-end sm:items-center"
+        aria-label="ZARIYA Couture Flagship Hero"
+        className="relative w-full overflow-hidden border-b border-[#C3A66B]/45 bg-[#09221F]"
       >
-        {HERO_SLIDES.map((slide, idx) => (
-          <div
-            key={slide.id}
-            aria-hidden={idx !== activeSlide}
-            style={{
-              opacity: idx === activeSlide ? 1 : 0,
-              transition: prefersReduced ? 'none' : 'opacity 450ms cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-            className="absolute inset-0 h-full w-full pointer-events-none"
-          >
-            <SafeImage
-              src={slide.image}
-              alt={slide.alt}
-              fallbackTitle={slide.headline}
-              priority
-              className="h-full w-full object-cover object-[50%_22%]"
+        {/* Tablet & Laptop 3-Column Side-by-Side Triptych (640px+) */}
+        <div className="hidden sm:grid sm:grid-cols-[0.92fr_1.16fr_0.92fr] md:grid-cols-[0.94fr_1.12fr_0.94fr] lg:grid-cols-12 sm:h-[510px] md:h-[575px] lg:h-[calc(100svh-76px)] lg:min-h-[600px] lg:max-h-[840px]">
+          {/* Left Full-Bleed Wing: Front Saree Silhouette */}
+          <div className="relative lg:col-span-4 h-full overflow-hidden bg-[#061816]">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <div
+                  key={`left-${slide.id}`}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 h-full w-full transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'z-10 opacity-100 scale-100'
+                      : 'z-0 opacity-0 scale-[1.03] pointer-events-none'
+                  }`}
+                >
+                  <SafeImage
+                    src={slide.image}
+                    alt={slide.alt}
+                    fallbackTitle={slide.featuredLabel}
+                    priority
+                    className="h-full w-full object-cover object-[50%_15%]"
+                  />
+                </div>
+              );
+            })}
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 lg:h-28 bg-gradient-to-t from-[#051412]/90 via-[#051412]/40 to-transparent"
             />
+            <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between px-4 py-3 lg:px-6 lg:py-4">
+              <span className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.18em] lg:tracking-[0.2em] text-[#D6B97C]">
+                Front Drape · {currentSlide.chapter}
+              </span>
+              <span className="hidden md:inline text-[9px] lg:text-[10px] uppercase tracking-[0.16em] text-[#E8E5D9]/75">
+                {currentSlide.weaveSpec}
+              </span>
+            </div>
           </div>
-        ))}
 
-        {/* Responsive legibility scrim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/78 via-black/48 to-black/20 sm:inset-y-0 sm:left-0 sm:right-auto sm:w-[64%] lg:w-[54%] sm:bg-gradient-to-r sm:from-black/62 sm:via-black/28 sm:to-transparent"
-        />
+          {/* Center Sanctuary Typography & Flagship Action Column */}
+          <div className="relative lg:col-span-4 flex h-full min-w-0 flex-col justify-between border-x border-[#C3A66B]/40 bg-[#09221F] px-5 py-6 lg:px-7 lg:py-8 xl:px-10 xl:py-10 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(195,166,107,0.12),transparent_68%)]"
+            />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-20 pb-12 sm:px-8 sm:py-12">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide.id}
-              initial={prefersReduced ? false : {opacity: 0, y: 6}}
-              animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0, y: -4}}
-              transition={{duration: 0.28, ease: [0.16, 1, 0.3, 1]}}
-              className="max-w-md sm:max-w-xl min-h-[190px] sm:min-h-0 flex flex-col justify-end"
-            >
-              <p className="text-[10px] sm:text-xs lg:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#FFE3A3] [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
-                {currentSlide.kicker}
-              </p>
-
-              <h1 className="mt-1.5 sm:mt-2 font-display text-[26px] font-normal leading-[1.1] tracking-tight text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.65)] sm:text-5xl sm:leading-[1.08] lg:text-[60px] [text-wrap:balance]">
-                {currentSlide.headline}
-              </h1>
-
-              <p className="mt-2 sm:mt-3 max-w-lg text-[13px] leading-snug text-[#F5F3EC]/95 [text-shadow:0_1px_12px_rgba(0,0,0,0.8)] sm:text-base sm:leading-relaxed lg:text-[17px]">
-                {currentSlide.description}
-              </p>
-
-              <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <Link
-                  to={currentSlide.primaryTo}
-                  className="inline-flex items-center gap-2 bg-[#D6B97C] px-4 py-2.5 sm:px-7 sm:py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#0C2B27] shadow-md hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
+            {/* Top Atelier Provenance Line */}
+            <div className="relative z-10 flex flex-col items-center">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`kicker-${currentSlide.id}`}
+                  initial={prefersReduced ? false : {opacity: 0, y: 4}}
+                  animate={{opacity: 1, y: 0}}
+                  exit={prefersReduced ? {opacity: 1} : {opacity: 0, y: -4}}
+                  transition={{duration: 0.28}}
+                  className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.18em] lg:tracking-[0.22em] text-[#C3A66B] leading-tight line-clamp-1"
                 >
-                  {currentSlide.primaryLabel}
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </Link>
-                <Link
-                  to={currentSlide.secondaryTo}
-                  className="inline-flex items-center gap-2 border border-white/75 bg-black/25 backdrop-blur-xs px-4 py-2.5 sm:px-6 sm:py-3.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white hover:border-[#FFE3A3] hover:text-[#FFE3A3] transition-colors whitespace-nowrap"
-                >
-                  {currentSlide.secondaryLabel}
-                </Link>
+                  {currentSlide.kicker}
+                </motion.p>
+              </AnimatePresence>
+              <div className="mt-2 lg:mt-2.5 flex items-center gap-2.5" aria-hidden="true">
+                <span className="h-px w-6 lg:w-8 bg-[#C3A66B]/55" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#D6B97C]" />
+                <span className="h-px w-6 lg:w-8 bg-[#C3A66B]/55" />
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+
+            {/* Dynamic Monumental Hero Headline, Description & Primary CTAs */}
+            <div className="relative z-10 my-auto py-3 lg:py-4">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`copy-${currentSlide.id}`}
+                  initial={prefersReduced ? false : {opacity: 0, y: 8}}
+                  animate={{opacity: 1, y: 0}}
+                  exit={prefersReduced ? {opacity: 1} : {opacity: 0, y: -6}}
+                  transition={{duration: 0.32, ease: [0.16, 1, 0.3, 1]}}
+                >
+                  <h1 className="font-display text-[30px] md:text-[36px] lg:text-4xl xl:text-[52px] font-normal leading-[1.04] tracking-[-0.015em] text-[#F5F3EC] [text-wrap:balance]">
+                    {currentSlide.headlineTop}
+                    <br />
+                    <span className="italic text-[#D6B97C]">{currentSlide.headlineAccent}</span>
+                    <br />
+                    {currentSlide.headlineBottom}
+                  </h1>
+
+                  <p className="mx-auto mt-3 lg:mt-4 max-w-xs text-xs lg:text-[13px] xl:text-sm leading-relaxed text-[#E8E5D9]/82">
+                    {currentSlide.description}
+                  </p>
+
+                  <div className="mt-5 lg:mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:gap-3">
+                    <Link
+                      to={currentSlide.primaryTo}
+                      className="inline-flex items-center justify-center gap-2 bg-[#D6B97C] px-4 py-2.5 lg:px-5 lg:py-3 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#09221F] hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
+                    >
+                      {currentSlide.primaryLabel}
+                      <ArrowRight className="h-3 w-3 lg:h-3.5 lg:w-3.5" />
+                    </Link>
+                    <Link
+                      to={currentSlide.secondaryTo}
+                      className="inline-flex items-center justify-center gap-2 border border-[#C3A66B]/50 px-4 py-2.5 lg:px-5 lg:py-3 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.14em] lg:tracking-[0.16em] text-[#F5F3EC] hover:border-[#D6B97C] hover:text-[#FFE3A3] transition-colors whitespace-nowrap"
+                    >
+                      {currentSlide.secondaryLabel}
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Active Look Link & Minimal Roman Chapter Selector */}
+            <div className="relative z-10 border-t border-[#C3A66B]/25 pt-3 lg:pt-4">
+              <Link
+                to={currentSlide.featuredTo}
+                className="group inline-flex max-w-full items-center justify-center gap-2 text-xs text-[#E8E5D9]/90 hover:text-[#FFE3A3] transition-colors"
+              >
+                <span className="font-display text-sm lg:text-base italic text-[#F5F3EC] group-hover:text-[#FFE3A3] truncate">
+                  {currentSlide.featuredLabel}
+                </span>
+                <span className="text-[#C3A66B] tabular-nums shrink-0">
+                  · {currentSlide.featuredPrice}
+                </span>
+                <ArrowRight className="h-3 w-3 text-[#C3A66B] shrink-0 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+
+              <nav
+                aria-label="Runway chapters"
+                className="mt-3 lg:mt-3.5 grid grid-cols-4 border-t border-[#C3A66B]/18 pt-2.5"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const isActive = idx === activeSlide;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      className={`group relative pb-1.5 pt-1 text-center transition-colors focus-visible:outline-none ${
+                        isActive ? 'text-[#FFE3A3]' : 'text-[#E8E5D9]/55 hover:text-[#F5F3EC]'
+                      }`}
+                    >
+                      <span className="block font-display text-xs tabular-nums">
+                        {slide.chapter}
+                      </span>
+                      <span className="mt-0.5 block text-[8px] lg:text-[9px] font-medium uppercase tracking-[0.1em] lg:tracking-[0.12em] truncate">
+                        {slide.shortLabel}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`mx-auto mt-1.5 block h-[1.5px] transition-all duration-300 ${
+                          isActive ? 'w-5 lg:w-6 bg-[#D6B97C]' : 'w-0 bg-transparent'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
+
+          {/* Right Full-Bleed Wing: Pallu & Back Zari Study */}
+          <div className="relative lg:col-span-4 h-full overflow-hidden bg-[#061816]">
+            {HERO_SLIDES.map((slide, idx) => {
+              const isActive = idx === activeSlide;
+              return (
+                <div
+                  key={`right-${slide.id}`}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 h-full w-full transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'z-10 opacity-100 scale-100'
+                      : 'z-0 opacity-0 scale-[1.03] pointer-events-none'
+                  }`}
+                >
+                  <SafeImage
+                    src={slide.rightImage}
+                    alt={slide.rightAlt}
+                    fallbackTitle={slide.featuredLabel}
+                    priority
+                    className="h-full w-full object-cover object-[50%_15%]"
+                  />
+                </div>
+              );
+            })}
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 lg:h-28 bg-gradient-to-t from-[#051412]/90 via-[#051412]/40 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between px-4 py-3 lg:px-6 lg:py-4">
+              <span className="text-[9px] lg:text-[10px] font-semibold uppercase tracking-[0.18em] lg:tracking-[0.2em] text-[#D6B97C]">
+                Pallu Study
+              </span>
+              <span className="hidden md:inline text-[9px] lg:text-[10px] uppercase tracking-[0.16em] text-[#E8E5D9]/80 tabular-nums">
+                {currentSlide.loomHours}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile (< 640px): Crisp Twin Portrait Wings + Emerald Editorial Sanctuary */}
+        <div className="sm:hidden">
+          {/* Top Full-Aspect Twin Runway Portraits (Zero Cropping) */}
+          <div className="grid grid-cols-2 gap-px bg-[#C3A66B]/35">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#061816]">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <div
+                    key={`mob-l-${slide.id}`}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 h-full w-full transition-all duration-700 ease-out ${
+                      isActive
+                        ? 'z-10 opacity-100 scale-100'
+                        : 'z-0 opacity-0 scale-[1.03] pointer-events-none'
+                    }`}
+                  >
+                    <SafeImage
+                      src={slide.image}
+                      alt={slide.alt}
+                      fallbackTitle={slide.featuredLabel}
+                      priority
+                      className="h-full w-full object-cover object-[50%_14%]"
+                    />
+                  </div>
+                );
+              })}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
+              />
+              <span className="absolute bottom-2.5 left-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
+                Front · {currentSlide.chapter}
+              </span>
+            </div>
+
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#061816]">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <div
+                    key={`mob-r-${slide.id}`}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 h-full w-full transition-all duration-700 ease-out ${
+                      isActive
+                        ? 'z-10 opacity-100 scale-100'
+                        : 'z-0 opacity-0 scale-[1.03] pointer-events-none'
+                    }`}
+                  >
+                    <SafeImage
+                      src={slide.rightImage}
+                      alt={slide.rightAlt}
+                      fallbackTitle={slide.featuredLabel}
+                      priority
+                      className="h-full w-full object-cover object-[50%_14%]"
+                    />
+                  </div>
+                );
+              })}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#051412]/90 via-[#051412]/35 to-transparent"
+              />
+              <span className="absolute bottom-2.5 right-3 z-30 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B97C]">
+                Pallu Study
+              </span>
+            </div>
+          </div>
+
+          {/* Mobile Deep Peacock Editorial Block */}
+          <div className="relative border-t border-[#C3A66B]/45 bg-[#09221F] px-5 pt-5 pb-5 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(195,166,107,0.12),transparent_70%)]"
+            />
+
+            <div className="relative z-10">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`mob-copy-${currentSlide.id}`}
+                  initial={prefersReduced ? false : {opacity: 0, y: 6}}
+                  animate={{opacity: 1, y: 0}}
+                  exit={prefersReduced ? {opacity: 1} : {opacity: 0, y: -4}}
+                  transition={{duration: 0.28}}
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C3A66B]">
+                    {currentSlide.kicker}
+                  </p>
+
+                  <div className="mt-2 flex items-center justify-center gap-2" aria-hidden="true">
+                    <span className="h-px w-6 bg-[#C3A66B]/55" />
+                    <span className="h-1.5 w-1.5 rotate-45 bg-[#D6B97C]" />
+                    <span className="h-px w-6 bg-[#C3A66B]/55" />
+                  </div>
+
+                  <h1 className="mx-auto mt-2.5 max-w-sm font-display text-[30px] font-normal leading-[1.06] text-[#F5F3EC] [text-wrap:balance]">
+                    {currentSlide.headlineTop}{' '}
+                    <span className="italic text-[#D6B97C]">{currentSlide.headlineAccent}</span>{' '}
+                    {currentSlide.headlineBottom}
+                  </h1>
+
+                  <p className="mx-auto mt-2.5 max-w-sm text-[12.5px] leading-relaxed text-[#E8E5D9]/82">
+                    {currentSlide.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <Link
+                      to={currentSlide.primaryTo}
+                      className="inline-flex items-center justify-center gap-2 bg-[#D6B97C] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#09221F] hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
+                    >
+                      {currentSlide.primaryLabel}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to={currentSlide.secondaryTo}
+                      className="inline-flex items-center justify-center gap-2 border border-[#C3A66B]/50 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F3EC] hover:border-[#D6B97C] hover:text-[#FFE3A3] transition-colors whitespace-nowrap"
+                    >
+                      {currentSlide.secondaryLabel}
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Active Saree Link & 4-Chapter Index */}
+              <div className="mt-5 border-t border-[#C3A66B]/22 pt-3">
+                <Link
+                  to={currentSlide.featuredTo}
+                  className="inline-flex items-center gap-1.5 text-xs text-[#E8E5D9]/90"
+                >
+                  <span className="font-display text-sm italic text-[#F5F3EC]">
+                    {currentSlide.featuredLabel}
+                  </span>
+                  <span className="text-[#C3A66B] tabular-nums">· {currentSlide.featuredPrice}</span>
+                  <ArrowRight className="h-3 w-3 text-[#C3A66B]" />
+                </Link>
+
+                <nav aria-label="Runway chapters" className="mt-3 grid grid-cols-4 border-t border-[#C3A66B]/18 pt-2">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeSlide;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        className={`relative pb-1 pt-0.5 text-center transition-colors ${
+                          isActive ? 'text-[#FFE3A3]' : 'text-[#E8E5D9]/55'
+                        }`}
+                      >
+                        <span className="block font-display text-xs tabular-nums">{slide.chapter}</span>
+                        <span className="mt-0.5 block text-[8.5px] font-medium uppercase tracking-[0.08em] truncate">
+                          {slide.shortLabel}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`mx-auto mt-1 block h-[1.5px] transition-all duration-300 ${
+                            isActive ? 'w-5 bg-[#D6B97C]' : 'w-0 bg-transparent'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

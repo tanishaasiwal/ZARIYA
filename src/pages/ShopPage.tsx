@@ -40,11 +40,11 @@ export function ShopPage() {
   const occasions = useMemo(() => Array.from(new Set(PRODUCTS.map((p) => p.occasion))), []);
 
   const filteredProducts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const tokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const list = PRODUCTS.filter((p) => {
-      if (q) {
-        const haystack = `${p.name} ${p.collectionName} ${p.fabric} ${p.weave} ${p.color} ${p.occasion} ${p.artisanOrigin}`.toLowerCase();
-        if (!haystack.includes(q)) return false;
+      if (tokens.length > 0) {
+        const haystack = `${p.name} ${p.subtitle} ${p.collectionName} ${p.fabric} ${p.weave} ${p.color} ${p.occasion} ${p.artisanOrigin}`.toLowerCase();
+        if (!tokens.every((token) => haystack.includes(token))) return false;
       }
       if (selectedCollection !== 'all' && p.collectionSlug !== selectedCollection) return false;
       if (selectedFabric !== 'all' && p.fabric !== selectedFabric) return false;
