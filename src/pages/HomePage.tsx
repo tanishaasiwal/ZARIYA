@@ -532,11 +532,11 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Mobile (< 640px): Uniform Twin Portrait Wings + Fixed-Height Editorial Sanctuary */}
-        <div className="sm:hidden">
-          {/* Top Uniform-Height Twin Runway Portraits */}
-          <div className="grid grid-cols-2 gap-px bg-[#C3A66B]/35">
-            <div className="relative h-[214px] min-[400px]:h-[234px] w-full overflow-hidden bg-[#061816]">
+        {/* Mobile (< 640px): Full-Screen Twin Portrait Wings + Fixed-Height Editorial Sanctuary */}
+        <div className="sm:hidden flex h-[calc(100dvh-65px)] min-h-[580px] flex-col bg-[#09221F]">
+          {/* Top Twin Runway Portraits (Scales cleanly to fill upper hero without bottom gap) */}
+          <div className="grid flex-[1.15] min-h-[240px] grid-cols-2 grid-rows-1 gap-px bg-[#C3A66B]/35">
+            <div className="relative h-full min-h-[240px] w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -568,7 +568,7 @@ export function HomePage() {
               </span>
             </div>
 
-            <div className="relative h-[214px] min-[400px]:h-[234px] w-full overflow-hidden bg-[#061816]">
+            <div className="relative h-full min-h-[240px] w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -601,15 +601,15 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Mobile Deep Peacock Editorial Block — Uniform Locked Height */}
-          <div className="relative border-t border-[#C3A66B]/45 bg-[#09221F] px-4 pt-4 pb-3.5 text-center">
+          {/* Mobile Deep Peacock Editorial Block — Fills Remaining Screen Height Uniformly */}
+          <div className="relative flex flex-1 flex-col justify-between border-t border-[#C3A66B]/45 bg-[#09221F] px-4 pt-4 pb-3.5 text-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(195,166,107,0.12),transparent_70%)]"
             />
 
-            <div className="relative z-10">
-              <div className="min-h-[198px] flex flex-col justify-between">
+            <div className="relative z-10 flex flex-1 flex-col justify-between">
+              <div className="my-auto flex min-h-[196px] flex-col justify-center">
                 <motion.div
                   key={`mob-copy-${currentSlide.id}`}
                   initial={prefersReduced ? false : {opacity: 0, y: 4}}
@@ -640,7 +640,7 @@ export function HomePage() {
                   </p>
                 </motion.div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
                   <Link
                     to={currentSlide.primaryTo}
                     className="inline-flex items-center justify-center gap-1.5 bg-[#D6B97C] px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#09221F] hover:bg-[#F5F3EC] transition-colors whitespace-nowrap"
@@ -658,7 +658,7 @@ export function HomePage() {
               </div>
 
               {/* Active Saree Link & 4-Chapter Index */}
-              <div className="mt-3.5 border-t border-[#C3A66B]/22 pt-2.5">
+              <div className="mt-3 border-t border-[#C3A66B]/22 pt-2.5">
                 <Link
                   to={currentSlide.featuredTo}
                   className="inline-flex max-w-full items-center gap-1.5 text-xs text-[#E8E5D9]/90"
