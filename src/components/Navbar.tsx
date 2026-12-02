@@ -161,10 +161,11 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsBagOpen(true)}
-            className="flex h-10 items-center gap-1.5 sm:gap-2 bg-[#123F3A] px-2.5 sm:px-4 text-[11px] sm:text-xs font-medium tracking-[0.1em] sm:tracking-[0.12em] uppercase text-[#E8E5D9] hover:bg-[#0C2B27] transition-colors whitespace-nowrap shrink-0"
+            aria-label={cartCount > 0 ? `Shopping bag (${cartCount} items)` : 'Shopping bag'}
+            className="flex h-10 sm:h-[42px] items-center justify-center gap-2 bg-[#123F3A] px-4 sm:px-6 text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-[#E8E5D9] hover:bg-[#0C2B27] transition-colors whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
-            <span className="tabular-nums">Bag ({cartCount})</span>
+            <span className="tabular-nums">Bag{cartCount > 0 ? ` (${cartCount})` : ''}</span>
           </button>
         </div>
       </div>
@@ -213,7 +214,7 @@ export function Navbar() {
                   Wishlist ({wishlist.length})
                 </Link>
                 <Link to="/bag" className="py-1.5 font-display text-lg font-medium text-[#123F3A]">
-                  Bag ({cartCount})
+                  Bag{cartCount > 0 ? ` (${cartCount})` : ''}
                 </Link>
               </div>
 

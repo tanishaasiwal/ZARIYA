@@ -8,6 +8,7 @@ import {useStore} from '../context/StoreContext';
 import {FadeInSection, PageShell, usePageMeta} from '../components/MotionPrimitives';
 import {ProductCard} from '../components/ProductCard';
 import {SafeImage} from '../components/SafeImage';
+import {RajasthaniGateCard} from '../components/RajasthaniGateCard';
 
 type ShowcaseTab = 'new' | 'bestsellers' | 'featured';
 
@@ -50,8 +51,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'Tradition,',
     headlineBottom: 'Reimagined.',
     italicSubtitle: 'Mayur Peacock Katan & Burnished Brass Zari',
-    description:
-      'Pure mulberry silk & burnished antique zari, handwoven on living Varanasi pit looms with heirloom poise.',
+    description: 'Pure mulberry silk & burnished antique zari from Varanasi pit looms.',
     weaveSpec: 'Kadwa Tilli Brocade',
     loomHours: '280 Loom Hours',
     featuredLabel: 'Mayur Peacock Katan',
@@ -75,8 +75,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'Crimson',
     headlineBottom: 'for Sacred Vows.',
     italicSubtitle: 'Sindoori Three-Ply Silk & Temple Gold Border',
-    description:
-      'Hand-interlocked three-shuttle korvai Kanjivaram silk in deep sindoori crimson and temple gold zari.',
+    description: 'Three-shuttle korvai Kanjivaram silk in deep sindoori & temple gold.',
     weaveSpec: 'Three-Shuttle Korvai',
     loomHours: '320 Loom Hours',
     featuredLabel: 'Sindoori Temple Korvai',
@@ -100,12 +99,11 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'Zardozi',
     headlineBottom: 'on Sheer Silk.',
     italicSubtitle: 'Muted Sage Organza & Hand-Pulled Kasab Vines',
-    description:
-      'Feather-light kora silk organza stitched leaf by leaf on wooden adda frames with matte brass kasab.',
+    description: 'Hand-stitched kasab zardozi on feather-light kora silk organza.',
     weaveSpec: 'Aari & Kasab Zardozi',
     loomHours: '165 Loom Hours',
     featuredLabel: 'Gulbagh Sage Organza',
-    featuredPrice: '₹7,400',
+    featuredPrice: '₹6,800',
     featuredTo: '/product/gulbagh-sage-zardozi-organza',
     primaryLabel: 'Shop Organza',
     primaryTo: '/collections/organza-sarees',
@@ -125,8 +123,7 @@ const HERO_SLIDES: HeroSlide[] = [
     headlineAccent: 'Ivory',
     headlineBottom: 'in Morning Light.',
     italicSubtitle: 'Pearl-Ivory Katan & Soft Antique Gold Ashrafi',
-    description:
-      'Sunlit pearl-ivory Katan silk and breathable handloom Chanderi tailored for intimate daytime vows.',
+    description: 'Sunlit pearl-ivory Katan silk tailored for intimate daytime vows.',
     weaveSpec: 'Rangkat Floral Loom',
     loomHours: '210 Loom Hours',
     featuredLabel: 'Kashi Ivory Bridal',
@@ -267,6 +264,75 @@ const LOOKBOOK_PLATES: LookbookPlate[] = [
     imageAlt:
       'Editorial portrait inside a twilight teakwood heritage salon draped in a muted sage silk organza saree with botanical zardozi',
     productId: 'zar-004',
+  },
+];
+
+interface HouseShowcaseItem {
+  id: string;
+  name: string;
+  collection: string;
+  priceINR: number;
+  image: string;
+  slug: string;
+}
+
+const HOUSE_SHOWCASE_SPOTLIGHT: HouseShowcaseItem = {
+  id: 'zar-008',
+  name: 'Kashi Ivory & Gold Katan Bridal',
+  collection: 'Bridal Atelier',
+  priceINR: 9400,
+  image: ASSETS.lookbookCourtyard,
+  slug: 'kashi-ivory-gold-katan-bridal',
+};
+
+const HOUSE_SHOWCASE_SAREES: HouseShowcaseItem[] = [
+  {
+    id: 'zar-001',
+    name: 'Mayur Peacock Banarasi',
+    collection: 'Banarasi Silk',
+    priceINR: 8900,
+    image: ASSETS.heroPeacock,
+    slug: 'mayur-peacock-katan-banarasi',
+  },
+  {
+    id: 'zar-026',
+    name: 'Suhana Champagne Tissue',
+    collection: 'Tissue Silk',
+    priceINR: 7900,
+    image: ASSETS.champagneZariCheckTissue,
+    slug: 'suhana-champagne-zari-check-tissue',
+  },
+  {
+    id: 'zar-002',
+    name: 'Sindoori Korvai Bridal',
+    collection: 'Kanjivaram Silk',
+    priceINR: 9500,
+    image: ASSETS.bridalCrimson,
+    slug: 'sindoori-korvai-kanjivaram',
+  },
+  {
+    id: 'zar-027',
+    name: 'Meher Rose-Champagne',
+    collection: 'Tissue Silk',
+    priceINR: 8400,
+    image: ASSETS.champagneRosePearlTissue,
+    slug: 'meher-rose-champagne-pearl-tissue',
+  },
+  {
+    id: 'zar-004',
+    name: 'Gulbagh Sage Organza',
+    collection: 'Organza Sarees',
+    priceINR: 6800,
+    image: ASSETS.sageOrganza,
+    slug: 'gulbagh-sage-zardozi-organza',
+  },
+  {
+    id: 'zar-028',
+    name: 'Ira Kadwa Champagne',
+    collection: 'Tissue Silk',
+    priceINR: 9100,
+    image: ASSETS.champagneKadwaTissue,
+    slug: 'ira-bridal-kadwa-champagne-tissue',
   },
 ];
 
@@ -704,126 +770,95 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. The House of ZARIYA — Editorial Atelier Spread */}
-      <section className="border-b border-[#303431]/12 bg-[#F5F3EC] py-12 sm:py-16 lg:py-24 overflow-hidden">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
-          {/* Left Narrative & House Pillars */}
-          <FadeInSection className="lg:col-span-6">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#C3A66B]" aria-hidden="true" />
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9E8249]">
-                The House of ZARIYA
-              </p>
+      {/* 2. The House of ZARIYA — Minimal-Text Couture Saree Showcase */}
+      <section className="relative border-b border-[#C3A66B]/30 bg-[#F5F3EC] bg-loom-texture py-12 sm:py-16 lg:py-22 overflow-hidden">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          {/* Minimal Editorial Masthead */}
+          <div className="flex flex-col justify-between gap-4 border-b border-[#C3A66B]/30 pb-5 sm:flex-row sm:items-end">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#C3A66B]" aria-hidden="true" />
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#9E8249]">
+                  The House of ZARIYA
+                </p>
+              </div>
+              <h2 className="mt-2 font-display text-3xl font-normal leading-[1.1] text-[#123F3A] sm:text-4xl lg:text-[44px] [text-wrap:balance]">
+                Handwoven silk, <span className="italic text-[#9E8249]">crafted to be worn.</span>
+              </h2>
             </div>
 
-            <h2 className="mt-3 sm:mt-4 font-display text-3xl font-normal leading-[1.12] text-[#123F3A] sm:text-4xl lg:text-5xl [text-wrap:balance]">
-              Every thread remembers the hand that wove it.
-            </h2>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#303431]/82">
-              Born from a commitment to preserve India’s living handloom guilds, ZARIYA partners
-              directly with master weavers across Varanasi, Kanchipuram, Patan, Bhuj, Phulia,
-              Mysuru, Chanderi, and Yeola—uniting century-old loom geometry with a quiet modern
-              palette of deep peacock, muted sage, pearl, and burnished antique brass.
-            </p>
-
-            {/* Three Architectural House Pillars */}
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#303431]/12 pt-6 sm:grid-cols-3">
-              <div className="border-l-2 border-[#C3A66B] pl-3.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E8249]">
-                  01 · Provenance
-                </span>
-                <p className="mt-1 font-display text-lg font-medium text-[#123F3A]">
-                  Direct Loom Guilds
-                </p>
-                <p className="mt-0.5 text-xs leading-snug text-[#303431]/70">
-                  12 regional weaves, zero middlemen
-                </p>
-              </div>
-
-              <div className="border-l-2 border-[#C3A66B] pl-3.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E8249]">
-                  02 · Materiality
-                </span>
-                <p className="mt-1 font-display text-lg font-medium text-[#123F3A]">
-                  Pure Silk &amp; Zari
-                </p>
-                <p className="mt-0.5 text-xs leading-snug text-[#303431]/70">
-                  Tested mulberry &amp; soft brass thread
-                </p>
-              </div>
-
-              <div className="border-l-2 border-[#C3A66B] pl-3.5">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E8249]">
-                  03 · Atelier Fit
-                </span>
-                <p className="mt-1 font-display text-lg font-medium text-[#123F3A]">
-                  Bespoke Tailoring
-                </p>
-                <p className="mt-0.5 text-xs leading-snug text-[#303431]/70">
-                  Complimentary custom blouse service
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
               <Link
-                to="/heritage"
-                className="inline-flex items-center gap-2 bg-[#123F3A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#E8E5D9] hover:bg-[#0C2B27] transition-colors whitespace-nowrap"
+                to="/shop"
+                className="inline-flex items-center gap-2 bg-[#123F3A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#E8E5D9] hover:bg-[#0C2B27] transition-colors whitespace-nowrap"
               >
-                Explore Our Heritage
+                Shop All Sarees
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
-                to="/collections"
-                className="inline-flex items-center gap-2 border-b border-[#123F3A]/40 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#123F3A] hover:border-[#9E8249] hover:text-[#9E8249] transition-colors whitespace-nowrap"
+                to="/heritage"
+                className="inline-flex items-center gap-1.5 border border-[#123F3A]/35 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#123F3A] hover:border-[#123F3A] hover:bg-[#E8E5D9]/65 transition-colors whitespace-nowrap"
               >
-                Browse 12 Houses
+                Our Heritage
               </Link>
             </div>
-          </FadeInSection>
+          </div>
 
-          {/* Right Layered Atelier Craft Composition */}
-          <FadeInSection delay={0.08} className="lg:col-span-6">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              <div className="grid grid-cols-12 items-end gap-3 sm:gap-5">
-                {/* Main Macro Zari & Silk Frame */}
-                <div className="col-span-7 overflow-hidden border border-[#C3A66B]/35 bg-[#123F3A] p-1.5 sm:p-2 shadow-xl">
-                  <div className="aspect-[3/4] w-full overflow-hidden">
-                    <SafeImage
-                      src={ASSETS.zariMacro}
-                      alt="Close-up macro texture of ZARIYA handwoven silk and antique burnished brass zari"
-                      fallbackTitle="Tested Pure Silk & Burnished Zari"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
+          {/* 7-Saree Visual Gallery: 1 Sculpted Centerpiece + 6 Saree Portraits */}
+          <div className="mt-7 sm:mt-9 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
+            {/* Left Tall Spotlight Saree inside Sculpted Rajasthani Gate */}
+            <FadeInSection className="lg:col-span-5">
+              <Link
+                to={`/product/${HOUSE_SHOWCASE_SPOTLIGHT.slug}`}
+                className="group relative mx-auto block max-w-[360px] lg:max-w-none drop-shadow-[0_16px_32px_rgba(18,63,58,0.22)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none"
+              >
+                <RajasthaniGateCard
+                  src={HOUSE_SHOWCASE_SPOTLIGHT.image}
+                  alt={HOUSE_SHOWCASE_SPOTLIGHT.name}
+                  fallbackTitle={HOUSE_SHOWCASE_SPOTLIGHT.name}
+                  imageClassName="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  bottomGradientHeight="h-[40%]"
+                >
+                  <p className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-[#EAD298] truncate">
+                    {HOUSE_SHOWCASE_SPOTLIGHT.collection} · {formatINR(HOUSE_SHOWCASE_SPOTLIGHT.priceINR)}
+                  </p>
+                  <p className="mt-0.5 font-display text-base sm:text-xl font-medium leading-tight text-[#F5F3EC] group-hover:text-[#FFE3A3] transition-colors truncate">
+                    {HOUSE_SHOWCASE_SPOTLIGHT.name}
+                  </p>
+                </RajasthaniGateCard>
+              </Link>
+            </FadeInSection>
 
-                {/* Companion Saree Lookbook & Atelier Note Stack */}
-                <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-                  <div className="overflow-hidden border border-[#303431]/15 bg-[#E8E5D9] p-1 sm:p-1.5 shadow-lg">
-                    <div className="aspect-[3/4] w-full overflow-hidden">
+            {/* Right 6-Saree Clean Editorial Photo Grid */}
+            <FadeInSection delay={0.06} className="lg:col-span-7">
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
+                {HOUSE_SHOWCASE_SAREES.map((saree) => (
+                  <Link
+                    key={saree.id}
+                    to={`/product/${saree.slug}`}
+                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123F3A]"
+                  >
+                    <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#C3A66B]/30 bg-[#E8E5D9]">
                       <SafeImage
-                        src={ASSETS.lookbookCourtyard}
-                        alt="Woman draped in ZARIYA ivory and gold Katan silk saree in a sunlit stone courtyard"
-                        fallbackTitle="ZARIYA Heritage Drape"
-                        className="h-full w-full object-cover object-top"
+                        src={saree.image}
+                        alt={saree.name}
+                        fallbackTitle={saree.name}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
-                  </div>
-
-                  <div className="border border-[#C3A66B]/35 bg-[#0C2B27] p-3 sm:p-5 text-[#E8E5D9]">
-                    <p className="font-display text-xl sm:text-3xl tabular-nums text-[#FFE3A3]">
-                      100%
-                    </p>
-                    <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#E8E5D9]/80">
-                      Silk Mark Handloom Craft
-                    </p>
-                  </div>
-                </div>
+                    <div className="mt-2 flex items-baseline justify-between gap-2">
+                      <p className="font-display text-[15px] sm:text-base font-medium leading-tight text-[#123F3A] group-hover:text-[#9E8249] transition-colors truncate">
+                        {saree.name}
+                      </p>
+                      <span className="shrink-0 text-xs font-medium tabular-nums text-[#303431]/80">
+                        {formatINR(saree.priceINR)}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </div>
-          </FadeInSection>
+            </FadeInSection>
+          </div>
         </div>
       </section>
 
