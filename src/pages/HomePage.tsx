@@ -598,11 +598,11 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Mobile (< 640px): Full-Screen Twin Portrait Wings + Fixed-Height Editorial Sanctuary */}
-        <div className="sm:hidden flex h-[calc(100dvh-65px)] min-h-[580px] flex-col bg-[#09221F]">
-          {/* Top Twin Runway Portraits (Scales cleanly to fill upper hero without bottom gap) */}
-          <div className="grid flex-[1.15] min-h-[240px] grid-cols-2 grid-rows-1 gap-px bg-[#C3A66B]/35">
-            <div className="relative h-full min-h-[240px] w-full overflow-hidden bg-[#061816]">
+        {/* Mobile (< 640px): Full-Screen Aspect-Locked Twin Portraits (3:4 each) + Editorial Sanctuary */}
+        <div className="sm:hidden flex min-h-[calc(100dvh-65px)] flex-col bg-[#09221F]">
+          {/* Top Twin Runway Portraits — 3:2 grid gives each portrait exact 3:4 ratio with zero saree crop */}
+          <div className="grid aspect-[3/2] w-full shrink-0 grid-cols-2 grid-rows-1 gap-px bg-[#C3A66B]/35">
+            <div className="relative h-full w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -620,7 +620,7 @@ export function HomePage() {
                       alt={slide.alt}
                       fallbackTitle={slide.featuredLabel}
                       priority
-                      className="h-full w-full object-cover object-[50%_14%]"
+                      className="h-full w-full object-cover object-top"
                     />
                   </div>
                 );
@@ -634,7 +634,7 @@ export function HomePage() {
               </span>
             </div>
 
-            <div className="relative h-full min-h-[240px] w-full overflow-hidden bg-[#061816]">
+            <div className="relative h-full w-full overflow-hidden bg-[#061816]">
               {HERO_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -652,7 +652,7 @@ export function HomePage() {
                       alt={slide.rightAlt}
                       fallbackTitle={slide.featuredLabel}
                       priority
-                      className="h-full w-full object-cover object-[50%_14%]"
+                      className="h-full w-full object-cover object-top"
                     />
                   </div>
                 );
@@ -668,14 +668,14 @@ export function HomePage() {
           </div>
 
           {/* Mobile Deep Peacock Editorial Block — Fills Remaining Screen Height Uniformly */}
-          <div className="relative flex flex-1 flex-col justify-between border-t border-[#C3A66B]/45 bg-[#09221F] px-4 pt-4 pb-3.5 text-center">
+          <div className="relative flex flex-1 flex-col justify-between border-t border-[#C3A66B]/45 bg-[#09221F] px-4 pt-5 pb-4 text-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(195,166,107,0.12),transparent_70%)]"
             />
 
             <div className="relative z-10 flex flex-1 flex-col justify-between">
-              <div className="my-auto flex min-h-[196px] flex-col justify-center">
+              <div className="my-auto flex flex-col justify-center">
                 <motion.div
                   key={`mob-copy-${currentSlide.id}`}
                   initial={prefersReduced ? false : {opacity: 0, y: 4}}

@@ -169,9 +169,9 @@ export function JournalPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <Breadcrumbs tone="on-dark" items={[{label: 'Home', to: '/'}, {label: 'Lookbook & Journal'}]} />
 
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Left Editorial Narrative, Numeric Highlights & Filter Strip */}
-            <div className="flex flex-col justify-between lg:col-span-6">
+          <div className="mt-5 sm:mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left Editorial Narrative, Numeric Highlights & Filter Strip (below image on mobile, left on desktop) */}
+            <div className="order-2 lg:order-1 flex flex-col justify-between lg:col-span-6">
               <div>
                 <p className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#FFE3A3]">
                   <span aria-hidden="true" className="text-[#C3A66B]">
@@ -238,8 +238,8 @@ export function JournalPage() {
               </div>
             </div>
 
-            {/* Right Dual Rajasthani Palace Gate Editorial Plates */}
-            <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
+            {/* Right Dual Rajasthani Palace Gate Editorial Plates (top on mobile, right on desktop) */}
+            <div className="order-1 lg:order-2 lg:col-span-6 flex items-center justify-center lg:justify-end">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeEntry.slug}

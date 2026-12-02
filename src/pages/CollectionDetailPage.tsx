@@ -57,7 +57,7 @@ export function CollectionDetailPage() {
 
   const HERO_PAIR_BY_IMAGE: Record<string, {primary: string; secondary: string}> = {
     [ASSETS.heroPeacock]: {
-      primary: ASSETS.detailPeacockDrape,
+      primary: ASSETS.lookbookPalaceVerandah,
       secondary: ASSETS.altPeacockPose2,
     },
     [ASSETS.bridalCrimson]: {
@@ -122,9 +122,9 @@ export function CollectionDetailPage() {
           className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#C3A66B]/10 blur-3xl"
         />
         <RajasthaniHeroOrnament />
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 sm:gap-8 px-5 py-8 sm:px-8 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:py-13">
-          {/* Left Narrative & Provenance */}
-          <div className="lg:col-span-7">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 sm:gap-8 px-5 pt-6 pb-8 sm:px-8 sm:py-11 lg:grid-cols-12 lg:gap-10 lg:py-13">
+          {/* Left Narrative & Provenance (below image on mobile, left on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <Breadcrumbs
               tone="on-dark"
               items={[
@@ -182,24 +182,26 @@ export function CollectionDetailPage() {
             </div>
           </div>
 
-          {/* Right Layered Dual Saree Rajasthani Gate Portraits */}
-          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
+          {/* Right Layered Dual Saree Rajasthani Gate Portraits (top on mobile, right on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center lg:justify-end">
             <div className="relative flex items-end justify-center">
-              <div className="w-48 sm:w-60 lg:w-64 drop-shadow-[0_16px_28px_rgba(0,0,0,0.45)]">
+              <div className="w-56 sm:w-64 lg:w-68 drop-shadow-[0_16px_28px_rgba(0,0,0,0.45)]">
                 <RajasthaniGateCard
                   src={primaryHeroVisual}
                   alt={collection.name}
                   fallbackTitle={collection.name}
                   priority
+                  imageClassName="object-cover object-center"
                 />
               </div>
 
               {secondaryHeroVisual && (
-                <div className="-ml-7 mb-4 w-24 sm:-ml-10 sm:mb-5 sm:w-30 lg:w-34 drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]">
+                <div className="-ml-4 mb-3 w-24 sm:-ml-8 sm:mb-5 sm:w-30 lg:w-34 drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]">
                   <RajasthaniGateCard
                     src={secondaryHeroVisual}
                     alt={`${collection.name} drape alternate angle`}
                     priority
+                    imageClassName="object-cover object-center"
                     showPillarsDetail={false}
                   />
                 </div>

@@ -184,8 +184,8 @@ export function HeritagePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <Breadcrumbs tone="on-dark" items={[{label: 'Home', to: '/'}, {label: 'Our Heritage'}]} />
 
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+          <div className="mt-5 sm:mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="order-2 lg:order-1 lg:col-span-6">
               <p className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#FFE3A3]">
                 <span aria-hidden="true" className="text-[#C3A66B]">
                   ◆
@@ -246,8 +246,8 @@ export function HeritagePage() {
               </div>
             </div>
 
-            {/* Right Layered Rajasthani Palace Gate Weaver & Saree Portraits */}
-            <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
+            {/* Right Layered Rajasthani Palace Gate Weaver & Saree Portraits (top on mobile, right on desktop) */}
+            <div className="order-1 lg:order-2 lg:col-span-6 flex items-center justify-center lg:justify-end">
               <div className="relative flex items-end justify-center lg:justify-end">
                 <div className="w-[235px] sm:w-[295px] lg:w-[315px] xl:w-[335px] drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)]">
                   <RajasthaniGateCard
@@ -269,7 +269,7 @@ export function HeritagePage() {
 
                 <div className="-ml-8 mb-4 w-[122px] sm:-ml-10 sm:mb-6 sm:w-[155px] lg:w-[168px] xl:w-[180px] drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]">
                   <RajasthaniGateCard
-                    src={ASSETS.heroPeacock}
+                    src={ASSETS.lookbookPalaceVerandah}
                     alt="Mayur Peacock Katan Banarasi Silk Saree draped in palace arches"
                     fallbackTitle="Mayur Peacock Katan"
                     priority

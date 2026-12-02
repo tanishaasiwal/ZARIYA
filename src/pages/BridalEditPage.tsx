@@ -120,9 +120,9 @@ export function BridalEditPage() {
         />
         <RajasthaniHeroOrnament />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 sm:gap-10 px-5 py-8 sm:px-8 sm:py-11 lg:grid-cols-12 lg:py-14">
-          {/* Left Bridal Narrative & Craft Specs */}
-          <div className="lg:col-span-6">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 sm:gap-10 px-5 pt-6 pb-8 sm:px-8 sm:py-11 lg:grid-cols-12 lg:py-14">
+          {/* Left Bridal Narrative & Craft Specs (below image on mobile, left on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-6">
             <Breadcrumbs
               tone="on-dark"
               items={[{label: 'Home', to: '/'}, {label: 'Bridal Edit'}]}
@@ -188,8 +188,8 @@ export function BridalEditPage() {
             </div>
           </div>
 
-          {/* Right Layered Rajasthani Palace Gate Bridal Switcher */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-end">
+          {/* Right Layered Rajasthani Palace Gate Bridal Switcher (top on mobile, right on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 flex flex-col items-center lg:items-end">
             <div className="w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px]">
               <div className="relative flex items-end justify-center lg:justify-end">
                 <Link
